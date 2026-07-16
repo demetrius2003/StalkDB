@@ -1,0 +1,1720 @@
+warning: virtual workspace defaulting to `resolver = "1"` despite one or more workspace members being on edition 2021 which implies `resolver = "2"`
+note: to keep the current resolver, specify `workspace.resolver = "1"` in the workspace root's manifest
+note: to use the edition 2021 resolver, specify `workspace.resolver = "2"` in the workspace root's manifest
+note: for more details see https://doc.rust-lang.org/cargo/reference/resolver.html#resolver-versions
+warning: C:\proj\StFvMas\StalkDB\Cargo.toml: unused manifest key: workspace.package.resolver
+warning: unused import: `std::sync::Arc`
+ --> crates\core\src\storage.rs:6:5
+  |
+6 | use std::sync::Arc;
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `DateTime`
+ --> crates\core\src\wal.rs:8:14
+  |
+8 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+ --> crates\core\src\snapshot.rs:5:5
+  |
+5 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `File`
+ --> crates\core\src\snapshot.rs:6:15
+  |
+6 | use std::fs::{File, OpenOptions};
+  |               ^^^^
+
+warning: unused imports: `Arc` and `RwLock`
+ --> crates\core\src\lock_manager.rs:6:17
+  |
+6 | use std::sync::{Arc, RwLock};
+  |                 ^^^  ^^^^^^
+
+warning: unused import: `Transaction`
+ --> crates\core\src\cross_model_transaction.rs:5:26
+  |
+5 | use crate::transaction::{Transaction, TransactionManager};
+  |                          ^^^^^^^^^^^
+
+warning: unused import: `StalkDBError`
+ --> crates\core\src\consistency.rs:4:28
+  |
+4 | use crate::error::{Result, StalkDBError};
+  |                            ^^^^^^^^^^^^
+
+warning: unused import: `HashSet`
+ --> crates\core\src\consistency.rs:5:33
+  |
+5 | use std::collections::{HashMap, HashSet};
+  |                                 ^^^^^^^
+
+warning: unused import: `TransactionStatus`
+ --> crates\core\src\isolation.rs:5:72
+  |
+5 | use crate::cross_model_transaction::{DataModel, CrossModelTransaction, TransactionStatus};
+  |                                                                        ^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `SystemTime` and `UNIX_EPOCH`
+ --> crates\core\src\isolation.rs:9:17
+  |
+9 | use std::time::{SystemTime, UNIX_EPOCH};
+  |                 ^^^^^^^^^^  ^^^^^^^^^^
+
+warning: unused variable: `source_table`
+   --> crates\core\src\consistency.rs:173:9
+    |
+173 |         source_table: &str,
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_source_table`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `target_table`
+   --> crates\core\src\consistency.rs:174:9
+    |
+174 |         target_table: &str,
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_target_table`
+
+warning: unused variable: `foreign_key`
+   --> crates\core\src\consistency.rs:175:9
+    |
+175 |         foreign_key: &str,
+    |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_foreign_key`
+
+warning: unused variable: `table`
+   --> crates\core\src\consistency.rs:185:9
+    |
+185 |         table: &str,
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_table`
+
+warning: unused variable: `column`
+   --> crates\core\src\consistency.rs:186:9
+    |
+186 |         column: &str,
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_column`
+
+warning: unused variable: `relational_table`
+   --> crates\core\src\consistency.rs:196:9
+    |
+196 |         relational_table: &str,
+    |         ^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_relational_table`
+
+warning: unused variable: `keyvalue_table`
+   --> crates\core\src\consistency.rs:197:9
+    |
+197 |         keyvalue_table: &str,
+    |         ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_keyvalue_table`
+
+warning: unused variable: `relation`
+   --> crates\core\src\consistency.rs:198:9
+    |
+198 |         relation: &str,
+    |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_relation`
+
+warning: unused variable: `index_name`
+   --> crates\core\src\consistency.rs:208:9
+    |
+208 |         index_name: &str,
+    |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_index_name`
+
+warning: unused variable: `expected_document_count`
+   --> crates\core\src\consistency.rs:209:9
+    |
+209 |         expected_document_count: usize,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_expected_document_count`
+
+warning: unused import: `Read`
+ --> crates\core\src\snapshot.rs:7:15
+  |
+7 | use std::io::{Read, Write};
+  |               ^^^^
+
+warning: unused variable: `file`
+  --> crates\core\src\wal.rs:99:27
+   |
+99 |     fn read_last_sequence(file: &File) -> Result<u64> {
+   |                           ^^^^ help: if this is intentional, prefix it with an underscore: `_file`
+
+warning: variable does not need to be mutable
+   --> crates\core\src\wal.rs:193:13
+    |
+193 |         let mut file = self.wal_file.lock()
+    |             ----^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: unused variable: `handler`
+   --> crates\core\src\wal.rs:228:37
+    |
+228 |     pub fn replay<F>(&mut self, mut handler: F) -> Result<()>
+    |                                     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_handler`
+
+warning: variable does not need to be mutable
+   --> crates\core\src\wal.rs:228:33
+    |
+228 |     pub fn replay<F>(&mut self, mut handler: F) -> Result<()>
+    |                                 ----^^^^^^^
+    |                                 |
+    |                                 help: remove this `mut`
+
+warning: unused variable: `sequence`
+   --> crates\core\src\wal.rs:256:32
+    |
+256 |     pub fn truncate(&mut self, sequence: u64) -> Result<()> {
+    |                                ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_sequence`
+
+warning: unused variable: `storage`
+   --> crates\core\src\snapshot.rs:172:36
+    |
+172 |     fn create_snapshot_data(&self, storage: &dyn Storage, path: &Path) -> Result<()> {
+    |                                    ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_storage`
+
+warning: unused variable: `storage`
+   --> crates\core\src\snapshot.rs:268:55
+    |
+268 |     fn restore_snapshot_data(&self, data_path: &Path, storage: &mut dyn Storage) -> Result<()> {
+    |                                                       ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_storage`
+
+warning: unreachable pattern
+   --> crates\core\src\isolation.rs:191:13
+    |
+191 |             _ => false,
+    |             ^ no value can reach this
+    |
+note: multiple earlier patterns match some of the same values
+   --> crates\core\src\isolation.rs:191:13
+    |
+184 |             (LockType::Shared, LockType::Shared) => true,
+    |             ------------------------------------ matches some of the same values
+185 |             // Exclusive блокировка несовместима ни с чем
+186 |             (LockType::Exclusive, _) | (_, LockType::Exclusive) => false,
+    |             --------------------------------------------------- matches some of the same values
+187 |             // Update блокировка несовместима с Exclusive
+188 |             (LockType::Update, LockType::Update) => false,
+    |             ------------------------------------ matches some of the same values
+189 |             (LockType::Update, LockType::Shared) => true,
+    |             ------------------------------------ matches some of the same values
+190 |             (LockType::Shared, LockType::Update) => true,
+191 |             _ => false,
+    |             ^ ...and 1 other patterns collectively make this unreachable
+    = note: `#[warn(unreachable_patterns)]` on by default
+
+warning: field `config` is never read
+  --> crates\core\src\storage.rs:53:5
+   |
+51 | pub struct MemoryStorage {
+   |            ------------- field in this struct
+52 |     data: HashMap<Vec<u8>, Vec<u8>>,
+53 |     config: StorageConfig,
+   |     ^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: methods `deserialize_entry` and `should_rotate` are never used
+   --> crates\core\src\wal.rs:168:8
+    |
+ 65 | impl WALManager {
+    | --------------- methods in this implementation
+...
+168 |     fn deserialize_entry(&self, data: &[u8]) -> Result<WALEntry> {
+    |        ^^^^^^^^^^^^^^^^^
+...
+177 |     fn should_rotate(&self) -> Result<bool> {
+    |        ^^^^^^^^^^^^^
+
+warning: field `clock` is never read
+   --> crates\core\src\mvcc.rs:203:5
+    |
+201 | pub struct MVCCManager {
+    |            ----------- field in this struct
+202 |     storage: Arc<RwLock<MVCCStorage>>,
+203 |     clock: Arc<std::sync::atomic::AtomicU64>,
+    |     ^^^^^
+
+warning: field `key` is never read
+ --> crates\core\src\encryption.rs:7:5
+  |
+6 | pub struct EncryptionManager {
+  |            ----------------- field in this struct
+7 |     key: Vec<u8>,
+  |     ^^^
+
+warning: fields `relational_tm`, `keyvalue_tm`, and `fulltext_tm` are never read
+  --> crates\core\src\cross_model_transaction.rs:70:5
+   |
+66 | pub struct CrossModelTransactionManager {
+   |            ---------------------------- fields in this struct
+...
+70 |     relational_tm: Option<Arc<TransactionManager>>,
+   |     ^^^^^^^^^^^^^
+71 |     /// Менеджер транзакций для key-value модели...
+72 |     keyvalue_tm: Option<Arc<TransactionManager>>,
+   |     ^^^^^^^^^^^
+73 |     /// Менеджер транзакций для full-text модели...
+74 |     fulltext_tm: Option<Arc<TransactionManager>>,
+   |     ^^^^^^^^^^^
+
+warning: `stalkdb-core` (lib) generated 34 warnings (run `cargo fix --lib -p stalkdb-core` to apply 12 suggestions)
+warning: unused import: `FullTextError`
+ --> crates\fulltext\src\search.rs:4:28
+  |
+4 | use crate::error::{Result, FullTextError};
+  |                            ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `Language`
+ --> crates\fulltext\src\phrase.rs:5:43
+  |
+5 | use crate::normalize::{tokenize_and_stem, Language};
+  |                                           ^^^^^^^^
+
+warning: unused import: `Language`
+ --> crates\fulltext\src\highlight.rs:4:34
+  |
+4 | use crate::normalize::{tokenize, Language};
+  |                                  ^^^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+ --> crates\fulltext\src\harray.rs:4:5
+  |
+4 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Arc` and `RwLock`
+ --> crates\fulltext\src\harray.rs:5:17
+  |
+5 | use std::sync::{Arc, RwLock};
+  |                 ^^^  ^^^^^^
+
+warning: unused variable: `term`
+   --> crates\fulltext\src\highlight.rs:108:22
+    |
+108 |     for (start, end, term) in non_overlapping {
+    |                      ^^^^ help: if this is intentional, prefix it with an underscore: `_term`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: method `estimate_cell_size` is never used
+   --> crates\fulltext\src\harray.rs:353:8
+    |
+125 | impl HArray {
+    | ----------- method in this implementation
+...
+353 |     fn estimate_cell_size(&self, cell: &ContentCell) -> usize {
+    |        ^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+   Compiling stalkdb-relational v0.1.0 (C:\proj\StFvMas\StalkDB\crates\relational)
+warning: `stalkdb-fulltext` (lib) generated 7 warnings (run `cargo fix --lib -p stalkdb-fulltext` to apply 5 suggestions)
+warning: unused imports: `Column` and `DataType`
+ --> crates\relational\src\database.rs:4:21
+  |
+4 | use crate::column::{Column, DataType};
+  |                     ^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `crate::error::Result`
+ --> crates\relational\src\query.rs:4:5
+  |
+4 | use crate::error::Result;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::row::Value`
+   --> crates\relational\src\join.rs:292:9
+    |
+292 |     use crate::row::Value;
+    |         ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `RelationalError`
+ --> crates\relational\src\optimizer.rs:4:28
+  |
+4 | use crate::error::{Result, RelationalError};
+  |                            ^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::table::Table`
+ --> crates\relational\src\subquery.rs:4:5
+  |
+4 | use crate::table::Table;
+  |     ^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::filter::Filter`
+ --> crates\relational\src\subquery.rs:7:5
+  |
+7 | use crate::filter::Filter;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+ --> crates\relational\src\subquery.rs:9:5
+  |
+9 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `i`
+  --> crates\relational\src\table.rs:77:14
+   |
+77 |         for (i, (value, column)) in values.iter().zip(self.schema.columns.iter()).enumerate() {
+   |              ^ help: if this is intentional, prefix it with an underscore: `_i`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `group_column_indices`
+   --> crates\relational\src\aggregate.rs:101:9
+    |
+101 |     let group_column_indices: Vec<usize> = group_by.columns.iter()
+    |         ^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_group_column_indices`
+
+warning: unused variable: `row`
+   --> crates\relational\src\aggregate.rs:104:28
+    |
+104 |                 .and_then(|row| {
+    |                            ^^^ help: if this is intentional, prefix it with an underscore: `_row`
+
+warning: unused variable: `value`
+   --> crates\relational\src\index.rs:117:14
+    |
+117 |         for (value, row_ids) in self.index.range(min..=max) {
+    |              ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `index_manager`
+   --> crates\relational\src\optimizer.rs:191:9
+    |
+191 |         index_manager: &IndexManager,
+    |         ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_index_manager`
+
+warning: unused variable: `column`
+   --> crates\relational\src\optimizer.rs:223:33
+    |
+223 |             Condition::Equals { column, value } => {
+    |                                 ^^^^^^ help: try ignoring the field: `column: _`
+
+warning: unused variable: `column`
+   --> crates\relational\src\optimizer.rs:227:38
+    |
+227 |             Condition::GreaterThan { column, value } => {
+    |                                      ^^^^^^ help: try ignoring the field: `column: _`
+
+warning: unused variable: `column`
+   --> crates\relational\src\optimizer.rs:233:35
+    |
+233 |             Condition::LessThan { column, value } => {
+    |                                   ^^^^^^ help: try ignoring the field: `column: _`
+
+warning: unused variable: `column`
+   --> crates\relational\src\optimizer.rs:239:29
+    |
+239 |             Condition::In { column, values } => {
+    |                             ^^^^^^ help: try ignoring the field: `column: _`
+
+warning: unused variable: `column_index`
+   --> crates\relational\src\optimizer.rs:218:9
+    |
+218 |         column_index: usize,
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_column_index`
+
+warning: unused variable: `min`
+   --> crates\relational\src\optimizer.rs:258:37
+    |
+258 |             IndexCondition::Range { min, max } => {
+    |                                     ^^^ help: try ignoring the field: `min: _`
+
+warning: unused variable: `max`
+   --> crates\relational\src\optimizer.rs:258:42
+    |
+258 |             IndexCondition::Range { min, max } => {
+    |                                          ^^^ help: try ignoring the field: `max: _`
+
+warning: unused variable: `filter`
+   --> crates\relational\src\optimizer.rs:300:38
+    |
+300 |     fn estimate_filtered_rows(&self, filter: &Filter, total_rows: usize) -> usize {
+    |                                      ^^^^^^ help: if this is intentional, prefix it with an underscore: `_filter`
+
+warning: variable does not need to be mutable
+  --> crates\relational\src\subquery.rs:87:9
+   |
+87 |     let mut resolved_query = resolve_query_parameters(query, outer_row)?;
+   |         ----^^^^^^^^^^^^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` on by default
+
+warning: unused variable: `alias`
+   --> crates\relational\src\subquery.rs:145:5
+    |
+145 |     alias: Option<String>,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_alias`
+
+warning: unused variable: `outer_row`
+   --> crates\relational\src\subquery.rs:190:5
+    |
+190 |     outer_row: Option<&Row>,
+    |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_outer_row`
+
+   Compiling stalkdb-api v0.1.0 (C:\proj\StFvMas\StalkDB\crates\api)
+error[E0252]: the name `HashMap` is defined multiple times
+  --> crates\api\src\rest.rs:17:5
+   |
+12 | use std::collections::HashMap;
+   |     ------------------------- previous import of the type `HashMap` here
+...
+17 | use std::collections::HashMap;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^ `HashMap` reimported here
+   |
+   = note: `HashMap` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `websocket_handler` is defined multiple times
+  --> crates\api\src\rest.rs:18:5
+   |
+10 | use crate::websocket::websocket_handler;
+   |     ----------------------------------- previous import of the value `websocket_handler` here
+...
+18 | use crate::websocket::websocket_handler;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `websocket_handler` reimported here
+   |
+   = note: `websocket_handler` must be defined only once in the value namespace of this module
+
+error[E0432]: unresolved import `tonic`
+ --> crates\api\src\grpc\services.rs:3:5
+  |
+3 | use tonic::{Request, Response, Status};
+  |     ^^^^^ use of unresolved module or unlinked crate `tonic`
+  |
+  = help: if you wanted to use a crate named `tonic`, use `cargo add tonic` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `axum::extract::ws`
+  --> crates\api\src\websocket.rs:3:20
+   |
+ 3 | use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
+   |                    ^^ could not find `ws` in `extract`
+   |
+note: found an item that was configured out
+  --> C:\Users\dskvortsov\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\axum-0.7.9\src\extract\mod.rs:11:9
+   |
+10 | #[cfg(feature = "ws")]
+   |       -------------- the item is gated behind the `ws` feature
+11 | pub mod ws;
+   |         ^^
+
+error[E0432]: unresolved import `crate::parallel`
+ --> crates\api\src\router.rs:8:12
+  |
+8 | use crate::parallel::ParallelExecutor;
+  |            ^^^^^^^^ could not find `parallel` in the crate root
+
+error[E0432]: unresolved import `parallel`
+  --> crates\api\src\lib.rs:18:9
+   |
+18 | pub use parallel::{ParallelExecutor, ParallelConfig, ParallelStats};
+   |         ^^^^^^^^ use of unresolved module or unlinked crate `parallel`
+   |
+help: to make use of source file crates\api\src\parallel.rs, use `mod parallel` in this file to declare the module
+   |
+ 3 + mod parallel;
+   |
+
+error[E0432]: unresolved import `tonic`
+ --> crates\api\src\grpc.rs:3:5
+  |
+3 | use tonic::{Request, Response, Status};
+  |     ^^^^^ use of unresolved module or unlinked crate `tonic`
+  |
+  = help: if you wanted to use a crate named `tonic`, use `cargo add tonic` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `tonic`
+  --> crates\api\src\grpc.rs:38:13
+   |
+38 | ) -> Result<tonic::transport::Server, Box<dyn std::error::Error>> {
+   |             ^^^^^ use of unresolved module or unlinked crate `tonic`
+   |
+   = help: if you wanted to use a crate named `tonic`, use `cargo add tonic` to add it to your `Cargo.toml`
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `tonic`
+  --> crates\api\src\grpc.rs:61:18
+   |
+61 |     let server = tonic::transport::Server::builder()
+   |                  ^^^^^ use of unresolved module or unlinked crate `tonic`
+   |
+   = help: if you wanted to use a crate named `tonic`, use `cargo add tonic` to add it to your `Cargo.toml`
+help: there is an enum variant `tokio::net::windows::named_pipe::PipeEnd::Server`; try using the variant's enum
+   |
+61 -     let server = tonic::transport::Server::builder()
+61 +     let server = tokio::net::windows::named_pipe::PipeEnd::builder()
+   |
+
+error[E0433]: failed to resolve: could not find `parallel` in the crate root
+  --> crates\api\src\router.rs:75:70
+   |
+75 |             parallel_executor: Arc::new(ParallelExecutor::new(crate::parallel::ParallelConfig::default())),
+   |                                                                      ^^^^^^^^ could not find `parallel` in the crate root
+
+error[E0433]: failed to resolve: could not find `parallel` in the crate root
+  --> crates\api\src\router.rs:87:70
+   |
+87 |             parallel_executor: Arc::new(ParallelExecutor::new(crate::parallel::ParallelConfig::default())),
+   |                                                                      ^^^^^^^^ could not find `parallel` in the crate root
+
+error[E0433]: failed to resolve: could not find `parallel` in the crate root
+  --> crates\api\src\router.rs:99:70
+   |
+99 |             parallel_executor: Arc::new(ParallelExecutor::new(crate::parallel::ParallelConfig::default())),
+   |                                                                      ^^^^^^^^ could not find `parallel` in the crate root
+
+error[E0433]: failed to resolve: could not find `parallel` in the crate root
+   --> crates\api\src\router.rs:308:86
+    |
+308 | ...   parallel_executor: Arc::new(ParallelExecutor::new(crate::parallel::ParallelConfig { enabled: false, ..Default::default() })),
+    |                                                                ^^^^^^^^ could not find `parallel` in the crate root
+
+error[E0433]: failed to resolve: could not find `parallel` in the crate root
+   --> crates\api\src\router.rs:323:82
+    |
+323 | ...   parallel_executor: Arc::new(ParallelExecutor::new(crate::parallel::ParallelConfig { enabled: false, ..Default::default() })),
+    |                                                                ^^^^^^^^ could not find `parallel` in the crate root
+
+error[E0412]: cannot find type `RwLock` in this scope
+  --> crates\api\src\rest.rs:25:31
+   |
+25 |     pub fulltext_indexes: Arc<RwLock<HashMap<String, Arc<FullTextIndex>>>>,
+   |                               ^^^^^^ not found in this scope
+   |
+help: consider importing one of these structs
+   |
+ 3 + use std::sync::RwLock;
+   |
+ 3 + use tokio::sync::RwLock;
+   |
+
+error[E0433]: failed to resolve: use of undeclared type `RwLock`
+  --> crates\api\src\rest.rs:33:40
+   |
+33 |             fulltext_indexes: Arc::new(RwLock::new(HashMap::new())),
+   |                                        ^^^^^^ use of undeclared type `RwLock`
+   |
+help: consider importing one of these structs
+   |
+ 3 + use std::sync::RwLock;
+   |
+ 3 + use tokio::sync::RwLock;
+   |
+
+error[E0433]: failed to resolve: use of undeclared type `RwLock`
+  --> crates\api\src\rest.rs:41:40
+   |
+41 |             fulltext_indexes: Arc::new(RwLock::new(HashMap::new())),
+   |                                        ^^^^^^ use of undeclared type `RwLock`
+   |
+help: consider importing one of these structs
+   |
+ 3 + use std::sync::RwLock;
+   |
+ 3 + use tokio::sync::RwLock;
+   |
+
+error[E0433]: failed to resolve: use of undeclared type `RwLock`
+  --> crates\api\src\rest.rs:49:40
+   |
+49 |             fulltext_indexes: Arc::new(RwLock::new(HashMap::new())),
+   |                                        ^^^^^^ use of undeclared type `RwLock`
+   |
+help: consider importing one of these structs
+   |
+ 3 + use std::sync::RwLock;
+   |
+ 3 + use tokio::sync::RwLock;
+   |
+
+error[E0412]: cannot find type `CacheStats` in this scope
+   --> crates\api\src\router.rs:243:44
+    |
+243 |     pub async fn get_cache_stats(&self) -> CacheStats {
+    |                                            ^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this struct through its public re-export
+    |
+  3 + use crate::CacheStats;
+    |
+
+error[E0422]: cannot find struct, variant or union type `CacheStats` in this scope
+   --> crates\api\src\router.rs:261:9
+    |
+261 |         CacheStats {
+    |         ^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this struct through its public re-export
+    |
+  3 + use crate::CacheStats;
+    |
+
+error[E0423]: expected function, found module `search`
+   --> crates\api\src\router.rs:592:31
+    |
+592 |                 let results = search(index.as_ref(), &search_query)
+    |                               ^^^^^^
+    |
+help: you might have meant to use `:` for type annotation
+    |
+592 -                 let results = search(index.as_ref(), &search_query)
+592 +                 let results: search(index.as_ref(), &search_query)
+    |
+help: consider importing one of these functions instead
+    |
+  3 + use crate::router::search::search;
+    |
+  3 + use stalkdb_fulltext::search::search;
+    |
+
+error[E0423]: expected function, found module `search`
+   --> crates\api\src\router.rs:725:27
+    |
+725 |             let results = search(index.as_ref(), &search_query)
+    |                           ^^^^^^
+    |
+help: you might have meant to use `:` for type annotation
+    |
+725 -             let results = search(index.as_ref(), &search_query)
+725 +             let results: search(index.as_ref(), &search_query)
+    |
+help: consider importing one of these functions instead
+    |
+  3 + use crate::router::search::search;
+    |
+  3 + use stalkdb_fulltext::search::search;
+    |
+
+error[E0412]: cannot find type `SqlSelect` in module `crate::sql`
+   --> crates\api\src\router.rs:802:65
+    |
+802 |     fn convert_select_to_relational(&self, select: &crate::sql::SqlSelect) -> Result<RelQuery> {
+    |                                                                 ^^^^^^^^^ not found in `crate::sql`
+
+error[E0412]: cannot find type `RelQuery` in this scope
+   --> crates\api\src\router.rs:802:86
+    |
+802 |     fn convert_select_to_relational(&self, select: &crate::sql::SqlSelect) -> Result<RelQuery> {
+    |                                                                                      ^^^^^^^^ not found in this scope
+    |
+help: you might be missing a type parameter
+    |
+ 66 | impl<RelQuery> QueryRouter {
+    |     ++++++++++
+
+error[E0422]: cannot find struct, variant or union type `RelQuery` in this scope
+   --> crates\api\src\router.rs:805:12
+    |
+805 |         Ok(RelQuery {
+    |            ^^^^^^^^ not found in this scope
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `general_purpose`
+   --> crates\api\src\router.rs:828:65
+    |
+828 |             stalkdb_relational::Value::Blob(v) => Value::String(general_purpose::STANDARD.encode(v)),
+    |                                                                 ^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `general_purpose`
+    |
+    = help: if you wanted to use a crate named `general_purpose`, use `cargo add general_purpose` to add it to your `Cargo.toml`
+help: consider importing this module
+    |
+  3 + use base64::engine::general_purpose;
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `general_purpose`
+   --> crates\api\src\router.rs:862:48
+    |
+862 |             KeyValue::Blob(v) => Value::String(general_purpose::STANDARD.encode(v)),
+    |                                                ^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `general_purpose`
+    |
+    = help: if you wanted to use a crate named `general_purpose`, use `cargo add general_purpose` to add it to your `Cargo.toml`
+help: consider importing this module
+    |
+  3 + use base64::engine::general_purpose;
+    |
+
+error[E0433]: failed to resolve: could not find `api` in the crate root
+   --> crates\api\src\query_builder.rs:290:20
+    |
+290 |             crate::api::sql::JoinCondition::On { left, right } => {
+    |                    ^^^ could not find `api` in the crate root
+    |
+help: consider importing one of these items
+    |
+  3 + use crate::sql::JoinCondition;
+    |
+  3 + use stalkdb_relational::join::JoinCondition;
+    |
+  3 + use stalkdb_relational::optimizer::JoinCondition;
+    |
+help: if you import `JoinCondition`, refer to it directly
+    |
+290 -             crate::api::sql::JoinCondition::On { left, right } => {
+290 +             JoinCondition::On { left, right } => {
+    |
+
+error[E0433]: failed to resolve: could not find `api` in the crate root
+   --> crates\api\src\query_builder.rs:296:20
+    |
+296 |             crate::api::sql::JoinCondition::Using(columns) => {
+    |                    ^^^ could not find `api` in the crate root
+    |
+help: consider importing one of these items
+    |
+  3 + use crate::sql::JoinCondition;
+    |
+  3 + use stalkdb_relational::join::JoinCondition;
+    |
+  3 + use stalkdb_relational::optimizer::JoinCondition;
+    |
+help: if you import `JoinCondition`, refer to it directly
+    |
+296 -             crate::api::sql::JoinCondition::Using(columns) => {
+296 +             JoinCondition::Using(columns) => {
+    |
+
+error[E0433]: failed to resolve: could not find `api` in the crate root
+   --> crates\api\src\query_builder.rs:304:42
+    |
+304 | fn build_where_ast(where_clause: &crate::api::sql::WhereClause) -> WhereAst {
+    |                                          ^^^ could not find `api` in the crate root
+    |
+help: consider importing this module
+    |
+  3 + use crate::sql;
+    |
+help: if you import `sql`, refer to it directly
+    |
+304 - fn build_where_ast(where_clause: &crate::api::sql::WhereClause) -> WhereAst {
+304 + fn build_where_ast(where_clause: &sql::WhereClause) -> WhereAst {
+    |
+
+error[E0433]: failed to resolve: could not find `api` in the crate root
+   --> crates\api\src\query_builder.rs:382:37
+    |
+382 | fn build_having_ast(having: &crate::api::sql::HavingClause) -> HavingAst {
+    |                                     ^^^ could not find `api` in the crate root
+    |
+help: consider importing this module
+    |
+  3 + use crate::sql;
+    |
+help: if you import `sql`, refer to it directly
+    |
+382 - fn build_having_ast(having: &crate::api::sql::HavingClause) -> HavingAst {
+382 + fn build_having_ast(having: &sql::HavingClause) -> HavingAst {
+    |
+
+error[E0433]: failed to resolve: could not find `api` in the crate root
+   --> crates\api\src\query_builder.rs:389:41
+    |
+389 | fn build_order_by_ast(order_by: &crate::api::sql::OrderByClause) -> OrderByAst {
+    |                                         ^^^ could not find `api` in the crate root
+    |
+help: consider importing this module
+    |
+  3 + use crate::sql;
+    |
+help: if you import `sql`, refer to it directly
+    |
+389 - fn build_order_by_ast(order_by: &crate::api::sql::OrderByClause) -> OrderByAst {
+389 + fn build_order_by_ast(order_by: &sql::OrderByClause) -> OrderByAst {
+    |
+
+error[E0433]: failed to resolve: could not find `api` in the crate root
+   --> crates\api\src\query_builder.rs:394:53
+    |
+394 |                 ascending: matches!(c.order, crate::api::sql::OrderDirection::Asc),
+    |                                                     ^^^ could not find `api` in the crate root
+    |
+help: consider importing this enum
+    |
+  3 + use crate::sql::OrderDirection;
+    |
+help: if you import `OrderDirection`, refer to it directly
+    |
+394 -                 ascending: matches!(c.order, crate::api::sql::OrderDirection::Asc),
+394 +                 ascending: matches!(c.order, OrderDirection::Asc),
+    |
+
+error[E0433]: failed to resolve: could not find `api` in the crate root
+   --> crates\api\src\query_builder.rs:401:37
+    |
+401 | fn build_insert_ast(insert: &crate::api::sql::InsertStatement) -> Result<InsertAst, String> {
+    |                                     ^^^ could not find `api` in the crate root
+    |
+help: consider importing this module
+    |
+  3 + use crate::sql;
+    |
+help: if you import `sql`, refer to it directly
+    |
+401 - fn build_insert_ast(insert: &crate::api::sql::InsertStatement) -> Result<InsertAst, String> {
+401 + fn build_insert_ast(insert: &sql::InsertStatement) -> Result<InsertAst, String> {
+    |
+
+error[E0433]: failed to resolve: could not find `api` in the crate root
+   --> crates\api\src\query_builder.rs:412:37
+    |
+412 | fn build_update_ast(update: &crate::api::sql::UpdateStatement) -> Result<UpdateAst, String> {
+    |                                     ^^^ could not find `api` in the crate root
+    |
+help: consider importing this module
+    |
+  3 + use crate::sql;
+    |
+help: if you import `sql`, refer to it directly
+    |
+412 - fn build_update_ast(update: &crate::api::sql::UpdateStatement) -> Result<UpdateAst, String> {
+412 + fn build_update_ast(update: &sql::UpdateStatement) -> Result<UpdateAst, String> {
+    |
+
+error[E0433]: failed to resolve: could not find `api` in the crate root
+   --> crates\api\src\query_builder.rs:427:37
+    |
+427 | fn build_delete_ast(delete: &crate::api::sql::DeleteStatement) -> Result<DeleteAst, String> {
+    |                                     ^^^ could not find `api` in the crate root
+    |
+help: consider importing this module
+    |
+  3 + use crate::sql;
+    |
+help: if you import `sql`, refer to it directly
+    |
+427 - fn build_delete_ast(delete: &crate::api::sql::DeleteStatement) -> Result<DeleteAst, String> {
+427 + fn build_delete_ast(delete: &sql::DeleteStatement) -> Result<DeleteAst, String> {
+    |
+
+error[E0433]: failed to resolve: could not find `api` in the crate root
+   --> crates\api\src\query_builder.rs:436:43
+    |
+436 | fn build_create_table_ast(create: &crate::api::sql::CreateTableStatement) -> Result<CreateTableAst, String> {
+    |                                           ^^^ could not find `api` in the crate root
+    |
+help: consider importing this module
+    |
+  3 + use crate::sql;
+    |
+help: if you import `sql`, refer to it directly
+    |
+436 - fn build_create_table_ast(create: &crate::api::sql::CreateTableStatement) -> Result<CreateTableAst, String> {
+436 + fn build_create_table_ast(create: &sql::CreateTableStatement) -> Result<CreateTableAst, String> {
+    |
+
+error[E0433]: failed to resolve: could not find `api` in the crate root
+   --> crates\api\src\query_builder.rs:451:39
+    |
+451 | fn build_drop_table_ast(drop: &crate::api::sql::DropTableStatement) -> Result<DropTableAst, String> {
+    |                                       ^^^ could not find `api` in the crate root
+    |
+help: consider importing this module
+    |
+  3 + use crate::sql;
+    |
+help: if you import `sql`, refer to it directly
+    |
+451 - fn build_drop_table_ast(drop: &crate::api::sql::DropTableStatement) -> Result<DropTableAst, String> {
+451 + fn build_drop_table_ast(drop: &sql::DropTableStatement) -> Result<DropTableAst, String> {
+    |
+
+warning: unused imports: `delete` and `put`
+ --> crates\api\src\rest.rs:7:26
+  |
+7 |     routing::{get, post, put, delete},
+  |                          ^^^  ^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `Table`
+  --> crates\api\src\rest.rs:14:82
+   |
+14 | use stalkdb_relational::{Database, TableSchema, Column, DataType, Value, Filter, Table};
+   |                                                                                  ^^^^^
+
+warning: unused imports: `SearchQuery` and `search`
+  --> crates\api\src\rest.rs:16:49
+   |
+16 | use stalkdb_fulltext::{FullTextIndex, Document, SearchQuery, search};
+   |                                                 ^^^^^^^^^^^  ^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+  --> crates\api\src\rest.rs:17:5
+   |
+17 | use std::collections::HashMap;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::websocket::websocket_handler`
+  --> crates\api\src\rest.rs:18:5
+   |
+18 | use crate::websocket::websocket_handler;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::sync::Arc`
+ --> crates\api\src\grpc\services.rs:4:5
+  |
+4 | use std::sync::Arc;
+  |     ^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+ --> crates\api\src\grpc\services.rs:5:5
+  |
+5 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `tokio::sync::RwLock`
+ --> crates\api\src\grpc\services.rs:6:5
+  |
+6 | use tokio::sync::RwLock;
+  |     ^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Database`, `Row`, and `TableSchema`
+ --> crates\api\src\grpc\services.rs:9:26
+  |
+9 | use stalkdb_relational::{Database, TableSchema, Column, DataType, Value, Row};
+  |                          ^^^^^^^^  ^^^^^^^^^^^                           ^^^
+
+warning: unused imports: `KeyValueStore` and `KeyValue`
+  --> crates\api\src\grpc\services.rs:10:24
+   |
+10 | use stalkdb_keyvalue::{KeyValueStore, KeyValue};
+   |                        ^^^^^^^^^^^^^  ^^^^^^^^
+
+warning: unused imports: `Document`, `FullTextIndex`, `SearchQuery`, and `search`
+  --> crates\api\src\grpc\services.rs:11:24
+   |
+11 | use stalkdb_fulltext::{FullTextIndex, Document, SearchQuery, search};
+   |                        ^^^^^^^^^^^^^  ^^^^^^^^  ^^^^^^^^^^^  ^^^^^^
+
+warning: unused import: `std::sync::Arc`
+ --> crates\api\src\websocket.rs:8:5
+  |
+8 | use std::sync::Arc;
+  |     ^^^^^^^^^^^^^^
+
+warning: unused import: `warn`
+  --> crates\api\src\websocket.rs:10:21
+   |
+10 | use tracing::{info, warn, error};
+   |                     ^^^^
+
+warning: unused import: `stalkdb_relational::Database`
+ --> crates\api\src\router.rs:9:5
+  |
+9 | use stalkdb_relational::Database;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `KeyValueStore`
+  --> crates\api\src\router.rs:10:24
+   |
+10 | use stalkdb_keyvalue::{KeyValueStore, KeyValue};
+   |                        ^^^^^^^^^^^^^
+
+warning: unused imports: `many1`, `separated_list0`, `space0`, `space1`, and `take_while1`
+ --> crates\api\src\sql.rs:5:28
+  |
+5 |     bytes::complete::{tag, take_while1, take_while},
+  |                            ^^^^^^^^^^^
+6 |     character::complete::{space0, space1, multispace0, multispace1, char, digit1, alphanumeric1},
+  |                           ^^^^^^  ^^^^^^
+...
+9 |     multi::{many0, many1, separated_list0, separated_list1},
+  |                    ^^^^^  ^^^^^^^^^^^^^^^
+
+warning: unused import: `RelationalError`
+ --> crates\api\src\query_builder.rs:4:46
+  |
+4 | use stalkdb_relational::{Database, DataType, RelationalError};
+  |                                              ^^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+ --> crates\api\src\query_builder.rs:5:5
+  |
+5 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Duration`
+ --> crates\api\src\query_cache.rs:9:17
+  |
+9 | use std::time::{Duration, SystemTime, UNIX_EPOCH};
+  |                 ^^^^^^^^
+
+warning: `stalkdb-relational` (lib) generated 23 warnings (run `cargo fix --lib -p stalkdb-relational` to apply 8 suggestions)
+error[E0308]: mismatched types
+   --> crates\api\src\rest.rs:455:61
+    |
+455 |             let table = match state.relational_db.get_table(&select.from) {
+    |                                                   --------- ^^^^^^^^^^^^ expected `&str`, found `&FromClause`
+    |                                                   |
+    |                                                   arguments to this method are incorrect
+    |
+    = note: expected reference `&str`
+               found reference `&FromClause`
+note: method defined here
+   --> C:\proj\StFvMas\StalkDB\crates\relational\src\database.rs:50:12
+    |
+ 50 |     pub fn get_table(&self, name: &str) -> Result<Arc<Table>> {
+    |            ^^^^^^^^^
+
+warning: unused variable: `request`
+   --> crates\api\src\rest.rs:654:10
+    |
+654 |     Json(request): Json<SearchRequest>,
+    |          ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_request`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `state`
+   --> crates\api\src\websocket.rs:109:5
+    |
+109 |     state: &RestApiState,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `query`
+   --> crates\api\src\websocket.rs:130:35
+    |
+130 |         WebSocketMessage::Query { query } => {
+    |                                   ^^^^^ help: try ignoring the field: `query: _`
+
+error[E0308]: mismatched types
+   --> crates\api\src\router.rs:369:64
+    |
+369 |                 let table = self.state.relational_db.get_table(&select.from)
+    |                                                      --------- ^^^^^^^^^^^^ expected `&str`, found `&FromClause`
+    |                                                      |
+    |                                                      arguments to this method are incorrect
+    |
+    = note: expected reference `&str`
+               found reference `&FromClause`
+note: method defined here
+   --> C:\proj\StFvMas\StalkDB\crates\relational\src\database.rs:50:12
+    |
+ 50 |     pub fn get_table(&self, name: &str) -> Result<Arc<Table>> {
+    |            ^^^^^^^^^
+
+error[E0277]: `FromClause` doesn't implement `std::fmt::Display`
+   --> crates\api\src\router.rs:370:91
+    |
+370 |                     .map_err(|e| StalkDBError::NotFound(format!("Table {} not found: {}", select.from, e)))?;
+    |                                                                        --                 ^^^^^^^^^^^ `FromClause` cannot be formatted with the default formatter
+    |                                                                        |
+    |                                                                        required by this formatting parameter
+    |
+    = help: the trait `std::fmt::Display` is not implemented for `FromClause`
+    = note: in format strings you may be able to use `{:?}` (or {:#?} for pretty-print) instead
+    = note: this error originates in the macro `$crate::__export::format_args` which comes from the expansion of the macro `format` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0061]: this method takes 1 argument but 4 arguments were supplied
+   --> crates\api\src\router.rs:373:34
+    |
+373 |                 let rows = table.select(None, None, None, None)
+    |                                  ^^^^^^       ----  ----  ---- unexpected argument #4 of type `std::option::Option<_>`
+    |                                               |     |
+    |                                               |     unexpected argument #3 of type `std::option::Option<_>`
+    |                                               unexpected argument #2 of type `std::option::Option<_>`
+    |
+note: method defined here
+   --> C:\proj\StFvMas\StalkDB\crates\relational\src\table.rs:175:12
+    |
+175 |     pub fn select(&self, filter: Option<&crate::filter::Filter>) -> Result<Vec<Row>> {
+    |            ^^^^^^
+help: remove the extra arguments
+    |
+373 -                 let rows = table.select(None, None, None, None)
+373 +                 let rows = table.select(None)
+    |
+
+error[E0308]: mismatched types
+   --> crates\api\src\router.rs:377:97
+    |
+377 |                 let columns: Vec<String> = if select.columns.is_empty() || select.columns[0] == "*" {
+    |                                                                            -----------------    ^^^ expected `SelectColumn`, found `&str`
+    |                                                                            |
+    |                                                                            expected because this is `SelectColumn`
+
+error[E0308]: mismatched types
+   --> crates\api\src\router.rs:380:21
+    |
+380 |                     select.columns.clone()
+    |                     ^^^^^^^^^^^^^^^^^^^^^^ expected `Vec<String>`, found `Vec<SelectColumn>`
+    |
+    = note: expected struct `Vec<std::string::String>`
+               found struct `Vec<SelectColumn>`
+
+error[E0609]: no field `table_name` on type `InsertStatement`
+   --> crates\api\src\router.rs:404:72
+    |
+404 |                 let table = self.state.relational_db.get_table(&insert.table_name)
+    |                                                                        ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `table`, `columns`, `values`
+
+error[E0609]: no field `table_name` on type `InsertStatement`
+   --> crates\api\src\router.rs:405:98
+    |
+405 |                     .map_err(|e| StalkDBError::NotFound(format!("Table {} not found: {}", insert.table_name, e)))?;
+    |                                                                                                  ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `table`, `columns`, `values`
+
+error[E0599]: no method named `insert_row` found for struct `Arc<stalkdb_relational::Table>` in the current scope
+   --> crates\api\src\router.rs:414:27
+    |
+414 |                     table.insert_row(row)
+    |                           ^^^^^^^^^^
+    |
+help: there is a method `insert` with a similar name
+    |
+414 -                     table.insert_row(row)
+414 +                     table.insert(row)
+    |
+
+error[E0609]: no field `table_name` on type `UpdateStatement`
+   --> crates\api\src\router.rs:425:72
+    |
+425 |                 let table = self.state.relational_db.get_table(&update.table_name)
+    |                                                                        ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `table`, `set`, `where_clause`
+
+error[E0609]: no field `table_name` on type `UpdateStatement`
+   --> crates\api\src\router.rs:426:98
+    |
+426 |                     .map_err(|e| StalkDBError::NotFound(format!("Table {} not found: {}", update.table_name, e)))?;
+    |                                                                                                  ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `table`, `set`, `where_clause`
+
+error[E0609]: no field `table_name` on type `DeleteStatement`
+   --> crates\api\src\router.rs:436:72
+    |
+436 |                 let table = self.state.relational_db.get_table(&delete.table_name)
+    |                                                                        ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `table`, `where_clause`
+
+error[E0609]: no field `table_name` on type `DeleteStatement`
+   --> crates\api\src\router.rs:437:98
+    |
+437 |                     .map_err(|e| StalkDBError::NotFound(format!("Table {} not found: {}", delete.table_name, e)))?;
+    |                                                                                                  ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `table`, `where_clause`
+
+error[E0308]: mismatched types
+   --> crates\api\src\router.rs:450:63
+    |
+450 |                         data_type: self.sql_type_to_data_type(&c.data_type),
+    |                                         --------------------- ^^^^^^^^^^^^ expected `&str`, found `&DataType`
+    |                                         |
+    |                                         arguments to this method are incorrect
+    |
+    = note: expected reference `&str`
+               found reference `&DataType`
+note: method defined here
+   --> crates\api\src\router.rs:842:8
+    |
+842 |     fn sql_type_to_data_type(&self, sql_type: &str) -> stalkdb_relational::DataType {
+    |        ^^^^^^^^^^^^^^^^^^^^^        --------------
+
+error[E0063]: missing fields `default`, `primary_key` and `unique` in initializer of `Column`
+   --> crates\api\src\router.rs:448:21
+    |
+448 |                     stalkdb_relational::Column {
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `default`, `primary_key` and `unique`
+
+error[E0609]: no field `table_name` on type `CreateTableStatement`
+   --> crates\api\src\router.rs:456:34
+    |
+456 |                     name: create.table_name.clone(),
+    |                                  ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `table`, `columns`
+
+error[E0063]: missing field `primary_key` in initializer of `TableSchema`
+   --> crates\api\src\router.rs:455:30
+    |
+455 |                 let schema = stalkdb_relational::TableSchema {
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `primary_key`
+
+error[E0609]: no field `table_name` on type `DropTableStatement`
+   --> crates\api\src\router.rs:470:59
+    |
+470 |                 self.state.relational_db.drop_table(&drop.table_name)
+    |                                                           ^^^^^^^^^^ unknown field
+    |
+    = note: available field is: `table`
+
+error[E0599]: no method named `ok_or_else` found for enum `Result` in the current scope
+   --> crates\api\src\router.rs:498:22
+    |
+497 |                   let kv_table = self.state.keyvalue_store.get_table(&table_name)
+    |  ________________________________-
+498 | |                     .ok_or_else(|| StalkDBError::NotFound(format!("Table {} not found", table_name)))?;
+    | |_____________________-^^^^^^^^^^
+    |
+help: there is a method `or_else` with a similar name
+    |
+498 -                     .ok_or_else(|| StalkDBError::NotFound(format!("Table {} not found", table_name)))?;
+498 +                     .or_else(|| StalkDBError::NotFound(format!("Table {} not found", table_name)))?;
+    |
+
+error[E0599]: no method named `ok_or_else` found for enum `Result` in the current scope
+   --> crates\api\src\router.rs:512:22
+    |
+511 |                   let kv_table = self.state.keyvalue_store.get_table(&table_name)
+    |  ________________________________-
+512 | |                     .ok_or_else(|| StalkDBError::NotFound(format!("Table {} not found", table_name)))?;
+    | |_____________________-^^^^^^^^^^
+    |
+help: there is a method `or_else` with a similar name
+    |
+512 -                     .ok_or_else(|| StalkDBError::NotFound(format!("Table {} not found", table_name)))?;
+512 +                     .or_else(|| StalkDBError::NotFound(format!("Table {} not found", table_name)))?;
+    |
+
+error[E0599]: no method named `ok_or_else` found for enum `Result` in the current scope
+   --> crates\api\src\router.rs:529:22
+    |
+528 |                   let kv_table = self.state.keyvalue_store.get_table(&table_name)
+    |  ________________________________-
+529 | |                     .ok_or_else(|| StalkDBError::NotFound(format!("Table {} not found", table_name)))?;
+    | |_____________________-^^^^^^^^^^
+    |
+help: there is a method `or_else` with a similar name
+    |
+529 -                     .ok_or_else(|| StalkDBError::NotFound(format!("Table {} not found", table_name)))?;
+529 +                     .or_else(|| StalkDBError::NotFound(format!("Table {} not found", table_name)))?;
+    |
+
+error[E0599]: no method named `ok_or_else` found for enum `Result` in the current scope
+   --> crates\api\src\router.rs:543:22
+    |
+542 |                   let kv_table = self.state.keyvalue_store.get_table(&table_name)
+    |  ________________________________-
+543 | |                     .ok_or_else(|| StalkDBError::NotFound(format!("Table {} not found", table_name)))?;
+    | |_____________________-^^^^^^^^^^
+    |
+help: there is a method `or_else` with a similar name
+    |
+543 -                     .ok_or_else(|| StalkDBError::NotFound(format!("Table {} not found", table_name)))?;
+543 +                     .or_else(|| StalkDBError::NotFound(format!("Table {} not found", table_name)))?;
+    |
+
+error[E0560]: struct `Document` has no field named `content`
+   --> crates\api\src\router.rs:570:21
+    |
+570 |                     content,
+    |                     ^^^^^^^ `Document` does not have this field
+    |
+    = note: available fields are: `fields`, `metadata`
+
+error[E0308]: mismatched types
+   --> crates\api\src\router.rs:588:28
+    |
+588 |                     limit: limit.map(|l| l as u64),
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<usize>`, found `Option<u64>`
+    |
+    = note: expected enum `std::option::Option<usize>`
+               found enum `std::option::Option<u64>`
+
+error[E0308]: mismatched types
+   --> crates\api\src\router.rs:589:29
+    |
+589 |                     offset: offset.map(|o| o as u64),
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<usize>`, found `Option<u64>`
+    |
+    = note: expected enum `std::option::Option<usize>`
+               found enum `std::option::Option<u64>`
+
+error[E0599]: no method named `ok_or_else` found for enum `Result` in the current scope
+   --> crates\api\src\router.rs:649:22
+    |
+648 |                   let table = self.state.keyvalue_store.get_table("default")
+    |  _____________________________-
+649 | |                     .ok_or_else(|| StalkDBError::NotFound("Default table not found".to_string()))?;
+    | |_____________________-^^^^^^^^^^
+    |
+help: there is a method `or_else` with a similar name
+    |
+649 -                     .ok_or_else(|| StalkDBError::NotFound("Default table not found".to_string()))?;
+649 +                     .or_else(|| StalkDBError::NotFound("Default table not found".to_string()))?;
+    |
+
+error[E0599]: no method named `ok_or_else` found for enum `Result` in the current scope
+   --> crates\api\src\router.rs:670:22
+    |
+669 |                   let table = self.state.keyvalue_store.get_table("default")
+    |  _____________________________-
+670 | |                     .ok_or_else(|| StalkDBError::NotFound("Default table not found".to_string()))?;
+    | |_____________________-^^^^^^^^^^
+    |
+help: there is a method `or_else` with a similar name
+    |
+670 -                     .ok_or_else(|| StalkDBError::NotFound("Default table not found".to_string()))?;
+670 +                     .or_else(|| StalkDBError::NotFound("Default table not found".to_string()))?;
+    |
+
+error[E0599]: no method named `ok_or_else` found for enum `Result` in the current scope
+   --> crates\api\src\router.rs:687:22
+    |
+686 |                   let table = self.state.keyvalue_store.get_table("default")
+    |  _____________________________-
+687 | |                     .ok_or_else(|| StalkDBError::NotFound("Default table not found".to_string()))?;
+    | |_____________________-^^^^^^^^^^
+    |
+help: there is a method `or_else` with a similar name
+    |
+687 -                     .ok_or_else(|| StalkDBError::NotFound("Default table not found".to_string()))?;
+687 +                     .or_else(|| StalkDBError::NotFound("Default table not found".to_string()))?;
+    |
+
+error[E0560]: struct `Document` has no field named `content`
+   --> crates\api\src\router.rs:757:17
+    |
+757 |                 content,
+    |                 ^^^^^^^ `Document` does not have this field
+    |
+    = note: available fields are: `fields`, `metadata`
+
+error[E0308]: mismatched types
+   --> crates\api\src\profiling.rs:105:49
+    |
+105 |         metric.avg_duration = metric.duration / metric.count;
+    |                                                 ^^^^^^^^^^^^ expected `u32`, found `u64`
+    |
+help: you can convert `metric.duration` from `u32` to `u64`, matching the type of `metric.count`
+    |
+105 |         metric.avg_duration = u64::from(metric.duration) / metric.count;
+    |                               ++++++++++               +
+
+error[E0277]: the trait bound `fn({type error}, State<...>) -> ... {websocket_handler}: Handler<_, _>` is not satisfied
+   --> crates\api\src\rest.rs:95:27
+    |
+ 95 |         .route("/ws", get(websocket_handler))
+    |                       --- ^^^^^^^^^^^^^^^^^ the trait `Handler<_, _>` is not implemented for fn item `fn({type error}, State<RestApiState>) -> ... {websocket_handler}`
+    |                       |
+    |                       required by a bound introduced by this call
+    |
+    = note: Consider using `#[axum::debug_handler]` to improve the error message
+    = help: the following other types implement trait `Handler<T, S>`:
+              `Layered<L, H, T, S>` implements `Handler<T, S>`
+              `MethodRouter<S>` implements `Handler<(), S>`
+note: required by a bound in `axum::routing::get`
+   --> C:\Users\dskvortsov\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\axum-0.7.9\src\routing\method_routing.rs:439:1
+    |
+439 | top_level_handler_fn!(get, GET);
+    | ^^^^^^^^^^^^^^^^^^^^^^---^^^^^^
+    | |                     |
+    | |                     required by a bound in this function
+    | required by this bound in `get`
+    = note: the full name for the type has been written to 'C:\proj\StFvMas\StalkDB\target\debug\deps\stalkdb_api-9c9571b138501e96.long-type-7710679902510387404.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+    = note: this error originates in the macro `top_level_handler_fn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0433]: failed to resolve: use of undeclared type `RelQueryType`
+   --> crates\api\src\router.rs:806:25
+    |
+806 |             query_type: RelQueryType::Select,
+    |                         ^^^^^^^^^^^^
+    |                         |
+    |                         use of undeclared type `RelQueryType`
+    |                         help: an enum with a similar name exists: `QueryType`
+
+error[E0599]: no variant or associated item named `Int` found for enum `stalkdb_relational::Value` in the current scope
+   --> crates\api\src\router.rs:835:35
+    |
+835 |             crate::sql::SqlValue::Int(v) => stalkdb_relational::Value::Int32(*v),
+    |                                   ^^^ variant or associated item not found in `stalkdb_relational::Value`
+
+error[E0599]: no variant or associated item named `Float` found for enum `stalkdb_relational::Value` in the current scope
+   --> crates\api\src\router.rs:836:35
+    |
+836 |             crate::sql::SqlValue::Float(v) => stalkdb_relational::Value::Float64(*v),
+    |                                   ^^^^^ variant or associated item not found in `stalkdb_relational::Value`
+
+error[E0308]: `match` arms have incompatible types
+   --> crates\api\src\router.rs:848:46
+    |
+843 | /         match sql_type.to_lowercase().as_str() {
+844 | |             "int" | "integer" => stalkdb_relational::DataType::Int32,
+    | |                                  ----------------------------------- this is found to be of type `DataType`
+845 | |             "bigint" => stalkdb_relational::DataType::Int64,
+    | |                         ----------------------------------- this is found to be of type `DataType`
+846 | |             "float" | "real" => stalkdb_relational::DataType::Float32,
+    | |                                 ------------------------------------- this is found to be of type `DataType`
+847 | |             "double" => stalkdb_relational::DataType::Float64,
+    | |                         ------------------------------------- this is found to be of type `DataType`
+848 | |             "text" | "varchar" | "string" => stalkdb_relational::DataType::String,
+    | |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `DataType`, found enum constructor
+849 | |             "boolean" | "bool" => stalkdb_relational::DataType::Boolean,
+850 | |             _ => stalkdb_relational::DataType::String,
+851 | |         }
+    | |_________- `match` arms have incompatible types
+    |
+    = note:          expected enum `DataType`
+            found enum constructor `fn(std::option::Option<usize>) -> DataType {stalkdb_relational::DataType::String}`
+help: use parentheses to construct this tuple variant
+    |
+848 |             "text" | "varchar" | "string" => stalkdb_relational::DataType::String(/* std::option::Option<usize> */),
+    |                                                                                  ++++++++++++++++++++++++++++++++++
+
+error[E0369]: binary operation `==` cannot be applied to type `&std::option::Option<Condition>`
+  --> crates\api\src\sql.rs:54:9
+   |
+33 | #[derive(Debug, Clone, PartialEq)]
+   |                        --------- in this derive macro expansion
+...
+54 |         condition: Option<Condition>,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+note: the foreign item type `Condition` doesn't implement `PartialEq`
+  --> C:\proj\StFvMas\StalkDB\crates\relational\src\query.rs:26:1
+   |
+26 | pub enum Condition {
+   | ^^^^^^^^^^^^^^^^^^ not implement `PartialEq`
+
+error[E0369]: binary operation `==` cannot be applied to type `Condition`
+   --> crates\api\src\sql.rs:136:5
+    |
+134 | #[derive(Debug, Clone, PartialEq)]
+    |                        --------- in this derive macro expansion
+135 | pub struct HavingClause {
+136 |     pub condition: Condition,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: the foreign item type `Condition` doesn't implement `PartialEq`
+   --> C:\proj\StFvMas\StalkDB\crates\relational\src\query.rs:26:1
+    |
+ 26 | pub enum Condition {
+    | ^^^^^^^^^^^^^^^^^^ not implement `PartialEq`
+
+error[E0369]: binary operation `==` cannot be applied to type `Condition`
+   --> crates\api\src\sql.rs:186:5
+    |
+184 | #[derive(Debug, Clone, PartialEq)]
+    |                        --------- in this derive macro expansion
+185 | pub struct WhereClause {
+186 |     pub condition: Condition,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: the foreign item type `Condition` doesn't implement `PartialEq`
+   --> C:\proj\StFvMas\StalkDB\crates\relational\src\query.rs:26:1
+    |
+ 26 | pub enum Condition {
+    | ^^^^^^^^^^^^^^^^^^ not implement `PartialEq`
+
+error[E0026]: variant `ExecutionStep::Sort` does not have a field named `estimated_rows`
+   --> crates\api\src\query_optimizer.rs:273:42
+    |
+273 |             ExecutionStep::Sort { input, estimated_rows, .. } => {
+    |                                          ^^^^^^^^^^^^^^ variant `ExecutionStep::Sort` does not have this field
+
+error[E0277]: the trait bound `CacheStrategy: serde::Serialize` is not satisfied
+    --> crates\api\src\query_cache.rs:284:24
+     |
+ 284 | #[derive(Debug, Clone, Serialize, Deserialize)]
+     |                        ^^^^^^^^^ the trait `Serialize` is not implemented for `CacheStrategy`
+...
+ 294 |     /// Стратегия кэширования
+     |     ------------------------- required by a bound introduced by this call
+     |
+     = note: for local types consider adding `#[derive(serde::Serialize)]` to your `CacheStrategy` type
+     = note: for types from other crates check whether the crate offers a `serde` feature flag
+     = help: the following other types implement trait `Serialize`:
+               &'a T
+               &'a mut T
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+               (T0, T1, T2, T3, T4)
+             and 174 others
+note: required by a bound in `rest::_::_serde::ser::SerializeStruct::serialize_field`
+    --> C:\Users\dskvortsov\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde_core-1.0.228\src\ser\mod.rs:1917:21
+     |
+1915 |     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), Self::Error>
+     |        --------------- required by a bound in this associated function
+1916 |     where
+1917 |         T: ?Sized + Serialize;
+     |                     ^^^^^^^^^ required by this bound in `SerializeStruct::serialize_field`
+     = note: this error originates in the derive macro `Serialize` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `CacheStrategy: serde::Deserialize<'de>` is not satisfied
+    --> crates\api\src\query_cache.rs:295:19
+     |
+ 295 |     pub strategy: CacheStrategy,
+     |                   ^^^^^^^^^^^^^ the trait `Deserialize<'_>` is not implemented for `CacheStrategy`
+     |
+     = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `CacheStrategy` type
+     = note: for types from other crates check whether the crate offers a `serde` feature flag
+     = help: the following other types implement trait `Deserialize<'de>`:
+               &'a [u8]
+               &'a serde_json::value::RawValue
+               &'a std::path::Path
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+             and 190 others
+note: required by a bound in `next_element`
+    --> C:\Users\dskvortsov\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde_core-1.0.228\src\de\mod.rs:1771:12
+     |
+1769 |     fn next_element<T>(&mut self) -> Result<Option<T>, Self::Error>
+     |        ------------ required by a bound in this associated function
+1770 |     where
+1771 |         T: Deserialize<'de>,
+     |            ^^^^^^^^^^^^^^^^ required by this bound in `SeqAccess::next_element`
+
+error[E0277]: the trait bound `CacheStrategy: serde::Deserialize<'de>` is not satisfied
+    --> crates\api\src\query_cache.rs:295:19
+     |
+ 295 |     pub strategy: CacheStrategy,
+     |                   ^^^^^^^^^^^^^ the trait `Deserialize<'_>` is not implemented for `CacheStrategy`
+     |
+     = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `CacheStrategy` type
+     = note: for types from other crates check whether the crate offers a `serde` feature flag
+     = help: the following other types implement trait `Deserialize<'de>`:
+               &'a [u8]
+               &'a serde_json::value::RawValue
+               &'a std::path::Path
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+             and 190 others
+note: required by a bound in `next_value`
+    --> C:\Users\dskvortsov\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde_core-1.0.228\src\de\mod.rs:1916:12
+     |
+1914 |     fn next_value<V>(&mut self) -> Result<V, Self::Error>
+     |        ---------- required by a bound in this associated function
+1915 |     where
+1916 |         V: Deserialize<'de>,
+     |            ^^^^^^^^^^^^^^^^ required by this bound in `MapAccess::next_value`
+
+error[E0277]: the trait bound `CacheStrategy: serde::Deserialize<'de>` is not satisfied
+   --> crates\api\src\query_cache.rs:284:35
+    |
+284 | #[derive(Debug, Clone, Serialize, Deserialize)]
+    |                                   ^^^^^^^^^^^ the trait `Deserialize<'_>` is not implemented for `CacheStrategy`
+    |
+    = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `CacheStrategy` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+    = help: the following other types implement trait `Deserialize<'de>`:
+              &'a [u8]
+              &'a serde_json::value::RawValue
+              &'a std::path::Path
+              &'a str
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+            and 190 others
+note: required by a bound in `rest::_::_serde::__private228::de::missing_field`
+   --> C:\Users\dskvortsov\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\de.rs:26:8
+    |
+ 24 | pub fn missing_field<'de, V, E>(field: &'static str) -> Result<V, E>
+    |        ------------- required by a bound in this function
+ 25 | where
+ 26 |     V: Deserialize<'de>,
+    |        ^^^^^^^^^^^^^^^^ required by this bound in `missing_field`
+    = note: this error originates in the derive macro `Deserialize` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0004]: non-exhaustive patterns: `&stalkdb_relational::Value::DateTime(_)`, `&stalkdb_relational::Value::Date(_)`, `&stalkdb_relational::Value::Time(_)` and 2 more not covered
+   --> crates\api\src\router.rs:622:15
+    |
+622 |         match sql_value {
+    |               ^^^^^^^^^ patterns `&stalkdb_relational::Value::DateTime(_)`, `&stalkdb_relational::Value::Date(_)`, `&stalkdb_relational::Value::Time(_)` and 2 more not covered
+    |
+note: `stalkdb_relational::Value` defined here
+   --> C:\proj\StFvMas\StalkDB\crates\relational\src\row.rs:13:1
+    |
+ 13 | pub enum Value {
+    | ^^^^^^^^^^^^^^
+...
+ 21 |     DateTime(DateTime<Utc>),
+    |     -------- not covered
+ 22 |     Date(NaiveDate),
+    |     ---- not covered
+ 23 |     Time(NaiveTime),
+    |     ---- not covered
+ 24 |     Boolean(bool),
+ 25 |     Json(serde_json::Value),
+    |     ---- not covered
+ 26 |     Array(Vec<Value>),
+    |     ----- not covered
+    = note: the matched value is of type `&stalkdb_relational::Value`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern as shown, or multiple match arms
+    |
+630 ~             stalkdb_relational::Value::Blob(v) => KeyValue::Blob(v.clone()),
+631 ~             _ => todo!(),
+    |
+
+error[E0004]: non-exhaustive patterns: `&FromClause::KeyValueTable(_)` not covered
+   --> crates\api\src\query_builder.rs:269:11
+    |
+269 |     match from {
+    |           ^^^^ pattern `&FromClause::KeyValueTable(_)` not covered
+    |
+note: `FromClause` defined here
+   --> crates\api\src\sql.rs:96:10
+    |
+ 96 | pub enum FromClause {
+    |          ^^^^^^^^^^
+...
+100 |     KeyValueTable(String),
+    |     ------------- not covered
+    = note: the matched value is of type `&FromClause`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+279 ~         },
+280 +         &FromClause::KeyValueTable(_) => todo!()
+    |
+
+warning: unused variable: `database`
+   --> crates\api\src\query_builder.rs:618:41
+    |
+618 | fn validate_column_exists(column: &str, database: &Database) -> Result<(), ValidationError> {
+    |                                         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_database`
+
+warning: value assigned to `estimated_rows` is never read
+   --> crates\api\src\query_optimizer.rs:115:17
+    |
+115 |         let mut estimated_rows = 0;
+    |                 ^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: unused variable: `input`
+   --> crates\api\src\query_optimizer.rs:319:40
+    |
+319 |             ExecutionStep::Aggregate { input, .. } => {
+    |                                        ^^^^^-
+    |                                        |
+    |                                        help: try removing the field
+
+error[E0308]: mismatched types
+   --> crates\api\src\router.rs:451:35
+    |
+451 |                         nullable: c.nullable,
+    |                                   ^^^^^^^^^^ expected `bool`, found `Option<bool>`
+    |
+    = note: expected type `bool`
+               found enum `std::option::Option<bool>`
+help: consider using `Option::expect` to unwrap the `std::option::Option<bool>` value, panicking if the value is an `Option::None`
+    |
+451 |                         nullable: c.nullable.expect("REASON"),
+    |                                             +++++++++++++++++
+
+Some errors have detailed explanations: E0004, E0026, E0061, E0063, E0252, E0277, E0308, E0369, E0412...
+For more information about an error, try `rustc --explain E0004`.
+warning: `stalkdb-api` (lib) generated 25 warnings
+error: could not compile `stalkdb-api` (lib) due to 84 previous errors; 25 warnings emitted

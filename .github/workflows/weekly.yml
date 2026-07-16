@@ -1,0 +1,69 @@
+name: Weekly Extended Tests
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  extended-stress:
+    name: Extended stress and performance
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: ${{ runner.os }}-cargo-weekly-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Build release
+        run: cargo build --workspace --release
+
+      - name: Run extended stress tests
+        run: cargo test -p stalkdb-tests --test stress_test extended:: --release -- --ignored --test-threads=1
+
+      - name: Run extended performance tests
+        run: cargo test -p stalkdb-tests --test performance_benchmark extended:: --release -- --ignored --test-threads=1
+
+  fuzz-smoke:
+    name: Fuzz targets (60s each)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust nightly
+        uses: dtolnay/rust-toolchain@nightly
+
+      - name: Install cargo-fuzz
+        run: cargo install cargo-fuzz --locked
+
+      - name: Run fuzz_sql_parser
+        working-directory: fuzz
+        run: cargo fuzz run fuzz_sql_parser -- -max_total_time=60
+
+      - name: Run fuzz_serialization
+        working-directory: fuzz
+        run: cargo fuzz run fuzz_serialization -- -max_total_time=60
+
+      - name: Run fuzz_fulltext_search
+        working-directory: fuzz
+        run: cargo fuzz run fuzz_fulltext_search -- -max_total_time=60
+
+      - name: Run fuzz_cross_model_transaction
+        working-directory: fuzz
+        run: cargo fuzz run fuzz_cross_model_transaction -- -max_total_time=60

@@ -1,0 +1,55 @@
+[package]
+name = "stalkdb-api"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[build-dependencies]
+tonic-build = "0.11"
+
+[dependencies]
+stalkdb-core = { path = "../core" }
+stalkdb-relational = { path = "../relational" }
+stalkdb-keyvalue = { path = "../keyvalue" }
+stalkdb-fulltext = { path = "../fulltext" }
+tokio = { workspace = true }
+axum = { workspace = true, features = ["ws"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+tracing = { workspace = true }
+uuid = { workspace = true }
+nom = "7.1"
+tokio-tungstenite = { workspace = true }
+futures-util = "0.3"
+base64 = "0.21"
+tonic = { workspace = true }
+prost = { workspace = true }
+tokio-stream = { version = "0.1", features = ["net"] }
+chrono = { workspace = true }
+utoipa = { version = "4.2", features = ["axum_extras", "chrono"] }
+utoipa-swagger-ui = { version = "6.0", features = ["axum"] }
+regex = "1.10"
+
+[dev-dependencies]
+tokio-test = "0.4"
+criterion = { workspace = true }
+proptest = { workspace = true }
+
+[[bench]]
+name = "router_bench"
+harness = false
+
+[[bench]]
+name = "grpc_bench"
+harness = false
+
+[[bench]]
+name = "cache_bench"
+harness = false
+
+[[bench]]
+name = "combined_queries_bench"
+harness = false

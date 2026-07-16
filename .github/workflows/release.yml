@@ -1,0 +1,182 @@
+name: Release Build
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release'
+        required: true
+        type: string
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build Release
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        target:
+          - x86_64-unknown-linux-gnu
+          - x86_64-pc-windows-msvc
+          - x86_64-apple-darwin
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            artifact_name: stalkdb-linux-x86_64
+            extension: tar.gz
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            artifact_name: stalkdb-windows-x86_64
+            extension: zip
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            artifact_name: stalkdb-macos-x86_64
+            extension: tar.gz
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Cache cargo registry
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+          key: ${{ runner.os }}-cargo-${{ matrix.target }}-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-${{ matrix.target }}-
+
+      - name: Build release
+        run: |
+          cargo build --release --target ${{ matrix.target }} --workspace
+
+      - name: Create release package (Linux/macOS)
+        if: matrix.os != 'windows-latest'
+        run: |
+          mkdir -p release
+          cp target/${{ matrix.target }}/release/stalkdb-server release/stalkdb-server || true
+          cp target/${{ matrix.target }}/release/stalkdb-server.exe release/stalkdb-server || true
+          cp README.md LICENSE CHANGELOG.md release/
+          tar -czf ${{ matrix.artifact_name }}.${{ matrix.extension }} -C release .
+        continue-on-error: true
+
+      - name: Create release package (Windows)
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release
+          Copy-Item target\${{ matrix.target }}\release\stalkdb-server.exe release\ -ErrorAction SilentlyContinue
+          Copy-Item README.md,LICENSE,CHANGELOG.md release\
+          Compress-Archive -Path release\* -DestinationPath ${{ matrix.artifact_name }}.${{ matrix.extension }}
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.artifact_name }}.${{ matrix.extension }}
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install cargo-audit
+        run: cargo install cargo-audit --locked
+
+      - name: Run cargo audit
+        run: cargo audit
+
+  release-tests:
+    name: Release smoke tests
+    runs-on: ubuntu-latest
+    needs: [build, audit]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build release binary
+        run: cargo build --release -p stalkdb-server
+
+      - name: Prepare release layout for tests
+        run: |
+          mkdir -p release
+          cp target/release/stalkdb-server release/
+          cp README.md LICENSE release/
+          if [ -f CHANGELOG.md ]; then cp CHANGELOG.md release/; else echo "# Changelog" > release/CHANGELOG.md; fi
+
+      - name: Run ignored release tests
+        run: cargo test -p stalkdb-tests --test release_tests --release -- --ignored
+
+  create-release:
+    name: Create GitHub Release
+    needs: [build, audit]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Get version from tag
+        id: get_version
+        run: |
+          VERSION=${GITHUB_REF#refs/tags/v}
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v3
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ github.ref }}
+          name: StalkDB ${{ steps.get_version.outputs.version }}
+          body: |
+            ## StalkDB ${{ steps.get_version.outputs.version }}
+
+            First stable multimodal release (relational + key-value + full-text/BM25).
+
+            ### Test baseline
+            - Unit: **367/367** (`cargo test --workspace --lib`)
+            - Integration: **100/100** in `stalkdb-tests` (+ migrate 5/5)
+
+            ### CI gates
+            - Build (debug + release), clippy, `cargo audit`
+            - Smoke stress / performance / reliability
+            - Weekly fuzz (`fuzz-smoke`) on schedule
+
+            Full changelog: [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/CHANGELOG.md)
+
+            ### Artifacts
+            - Linux / Windows / macOS `stalkdb-server` packages attached below.
+          files: |
+            stalkdb-linux-x86_64.tar.gz
+            stalkdb-windows-x86_64.zip
+            stalkdb-macos-x86_64.tar.gz
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+

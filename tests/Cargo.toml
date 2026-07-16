@@ -1,0 +1,84 @@
+[package]
+name = "stalkdb-tests"
+version.workspace = true
+edition = "2021"
+
+[[test]]
+name = "integration_test"
+path = "integration_test.rs"
+
+[[test]]
+name = "grpc_integration_test"
+path = "grpc_integration_test.rs"
+
+[[test]]
+name = "websocket_integration_test"
+path = "websocket_integration_test.rs"
+
+[[test]]
+name = "query_router_integration_test"
+path = "query_router_integration_test.rs"
+
+[[test]]
+name = "cross_model_transaction_integration_test"
+path = "cross_model_transaction_integration_test.rs"
+
+[[test]]
+name = "e2e_test"
+path = "e2e_test.rs"
+
+[[test]]
+name = "fulltext_sql_integration_test"
+path = "fulltext_sql_integration_test.rs"
+
+[[test]]
+name = "kv_table_sql_integration_test"
+path = "kv_table_sql_integration_test.rs"
+
+[[test]]
+name = "recovery_integration_test"
+path = "recovery_integration_test.rs"
+
+[[test]]
+name = "consistency_integration_test"
+path = "consistency_integration_test.rs"
+
+[[test]]
+name = "engine_snapshot_integration_test"
+path = "engine_snapshot_integration_test.rs"
+
+[[test]]
+name = "performance_benchmark"
+path = "performance/benchmark.rs"
+
+[[test]]
+name = "stress_test"
+path = "stress/stress_test.rs"
+
+[[test]]
+name = "release_tests"
+path = "release_tests.rs"
+
+[[test]]
+name = "reliability_tests"
+path = "reliability/mod.rs"
+
+[dependencies]
+stalkdb-api = { path = "../crates/api" }
+stalkdb-core = { path = "../crates/core" }
+stalkdb-relational = { path = "../crates/relational" }
+stalkdb-keyvalue = { path = "../crates/keyvalue" }
+stalkdb-fulltext = { path = "../crates/fulltext" }
+tokio = { version = "1", features = ["full"] }
+uuid = { version = "1.6", features = ["v4"] }
+axum = "0.7"
+tower = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tonic = "0.11"
+prost = "0.12"
+tokio-stream = { version = "0.1", features = ["net"] }
+tokio-tungstenite = "0.21"
+futures-util = "0.3"
+rand = "0.8"
+

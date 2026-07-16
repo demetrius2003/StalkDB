@@ -1,0 +1,47 @@
+# Rust
+target/
+**/*.rs.bk
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Тестовые данные
+test_data/
+*.db
+*.wal
+*.snapshot
+*.ha
+*.idx
+
+# Бенчмарки
+criterion/
+
+# Coverage
+tarpaulin-report.html
+coverage/
+
+# Документация (сгенерированная)
+docs/book/
+docs/api/
+
+# Временные файлы проекта
+*.pid
+*.lock
+

@@ -1,0 +1,493 @@
+warning: virtual workspace defaulting to `resolver = "1"` despite one or more workspace members being on edition 2021 which implies `resolver = "2"`
+note: to keep the current resolver, specify `workspace.resolver = "1"` in the workspace root's manifest
+note: to use the edition 2021 resolver, specify `workspace.resolver = "2"` in the workspace root's manifest
+note: for more details see https://doc.rust-lang.org/cargo/reference/resolver.html#resolver-versions
+warning: C:\proj\StFvMas\StalkDB\Cargo.toml: unused manifest key: workspace.package.resolver
+warning: unused import: `std::sync::Arc`
+ --> crates\core\src\storage.rs:6:5
+  |
+6 | use std::sync::Arc;
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `DateTime`
+ --> crates\core\src\wal.rs:8:14
+  |
+8 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+ --> crates\core\src\snapshot.rs:5:5
+  |
+5 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `File`
+ --> crates\core\src\snapshot.rs:6:15
+  |
+6 | use std::fs::{File, OpenOptions};
+  |               ^^^^
+
+warning: unused imports: `Arc` and `RwLock`
+ --> crates\core\src\lock_manager.rs:6:17
+  |
+6 | use std::sync::{Arc, RwLock};
+  |                 ^^^  ^^^^^^
+
+warning: unused import: `Transaction`
+ --> crates\core\src\cross_model_transaction.rs:5:26
+  |
+5 | use crate::transaction::{Transaction, TransactionManager};
+  |                          ^^^^^^^^^^^
+
+warning: unused import: `StalkDBError`
+ --> crates\core\src\consistency.rs:4:28
+  |
+4 | use crate::error::{Result, StalkDBError};
+  |                            ^^^^^^^^^^^^
+
+warning: unused import: `HashSet`
+ --> crates\core\src\consistency.rs:5:33
+  |
+5 | use std::collections::{HashMap, HashSet};
+  |                                 ^^^^^^^
+
+warning: unused import: `TransactionStatus`
+ --> crates\core\src\isolation.rs:5:72
+  |
+5 | use crate::cross_model_transaction::{DataModel, CrossModelTransaction, TransactionStatus};
+  |                                                                        ^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `SystemTime` and `UNIX_EPOCH`
+ --> crates\core\src\isolation.rs:9:17
+  |
+9 | use std::time::{SystemTime, UNIX_EPOCH};
+  |                 ^^^^^^^^^^  ^^^^^^^^^^
+
+warning: unused variable: `source_table`
+   --> crates\core\src\consistency.rs:173:9
+    |
+173 |         source_table: &str,
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_source_table`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `target_table`
+   --> crates\core\src\consistency.rs:174:9
+    |
+174 |         target_table: &str,
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_target_table`
+
+warning: unused variable: `foreign_key`
+   --> crates\core\src\consistency.rs:175:9
+    |
+175 |         foreign_key: &str,
+    |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_foreign_key`
+
+warning: unused variable: `table`
+   --> crates\core\src\consistency.rs:185:9
+    |
+185 |         table: &str,
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_table`
+
+warning: unused variable: `column`
+   --> crates\core\src\consistency.rs:186:9
+    |
+186 |         column: &str,
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_column`
+
+warning: unused variable: `relational_table`
+   --> crates\core\src\consistency.rs:196:9
+    |
+196 |         relational_table: &str,
+    |         ^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_relational_table`
+
+warning: unused variable: `keyvalue_table`
+   --> crates\core\src\consistency.rs:197:9
+    |
+197 |         keyvalue_table: &str,
+    |         ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_keyvalue_table`
+
+warning: unused variable: `relation`
+   --> crates\core\src\consistency.rs:198:9
+    |
+198 |         relation: &str,
+    |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_relation`
+
+warning: unused variable: `index_name`
+   --> crates\core\src\consistency.rs:208:9
+    |
+208 |         index_name: &str,
+    |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_index_name`
+
+warning: unused variable: `expected_document_count`
+   --> crates\core\src\consistency.rs:209:9
+    |
+209 |         expected_document_count: usize,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_expected_document_count`
+
+warning: unused import: `Read`
+ --> crates\core\src\snapshot.rs:7:15
+  |
+7 | use std::io::{Read, Write};
+  |               ^^^^
+
+warning: unused variable: `file`
+  --> crates\core\src\wal.rs:99:27
+   |
+99 |     fn read_last_sequence(file: &File) -> Result<u64> {
+   |                           ^^^^ help: if this is intentional, prefix it with an underscore: `_file`
+
+warning: variable does not need to be mutable
+   --> crates\core\src\wal.rs:193:13
+    |
+193 |         let mut file = self.wal_file.lock()
+    |             ----^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: unused variable: `handler`
+   --> crates\core\src\wal.rs:228:37
+    |
+228 |     pub fn replay<F>(&mut self, mut handler: F) -> Result<()>
+    |                                     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_handler`
+
+warning: variable does not need to be mutable
+   --> crates\core\src\wal.rs:228:33
+    |
+228 |     pub fn replay<F>(&mut self, mut handler: F) -> Result<()>
+    |                                 ----^^^^^^^
+    |                                 |
+    |                                 help: remove this `mut`
+
+warning: unused variable: `sequence`
+   --> crates\core\src\wal.rs:256:32
+    |
+256 |     pub fn truncate(&mut self, sequence: u64) -> Result<()> {
+    |                                ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_sequence`
+
+warning: unused variable: `storage`
+   --> crates\core\src\snapshot.rs:172:36
+    |
+172 |     fn create_snapshot_data(&self, storage: &dyn Storage, path: &Path) -> Result<()> {
+    |                                    ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_storage`
+
+warning: unused variable: `storage`
+   --> crates\core\src\snapshot.rs:268:55
+    |
+268 |     fn restore_snapshot_data(&self, data_path: &Path, storage: &mut dyn Storage) -> Result<()> {
+    |                                                       ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_storage`
+
+warning: unreachable pattern
+   --> crates\core\src\isolation.rs:191:13
+    |
+191 |             _ => false,
+    |             ^ no value can reach this
+    |
+note: multiple earlier patterns match some of the same values
+   --> crates\core\src\isolation.rs:191:13
+    |
+184 |             (LockType::Shared, LockType::Shared) => true,
+    |             ------------------------------------ matches some of the same values
+185 |             // Exclusive блокировка несовместима ни с чем
+186 |             (LockType::Exclusive, _) | (_, LockType::Exclusive) => false,
+    |             --------------------------------------------------- matches some of the same values
+187 |             // Update блокировка несовместима с Exclusive
+188 |             (LockType::Update, LockType::Update) => false,
+    |             ------------------------------------ matches some of the same values
+189 |             (LockType::Update, LockType::Shared) => true,
+    |             ------------------------------------ matches some of the same values
+190 |             (LockType::Shared, LockType::Update) => true,
+191 |             _ => false,
+    |             ^ ...and 1 other patterns collectively make this unreachable
+    = note: `#[warn(unreachable_patterns)]` on by default
+
+warning: field `config` is never read
+  --> crates\core\src\storage.rs:53:5
+   |
+51 | pub struct MemoryStorage {
+   |            ------------- field in this struct
+52 |     data: HashMap<Vec<u8>, Vec<u8>>,
+53 |     config: StorageConfig,
+   |     ^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: methods `deserialize_entry` and `should_rotate` are never used
+   --> crates\core\src\wal.rs:168:8
+    |
+ 65 | impl WALManager {
+    | --------------- methods in this implementation
+...
+168 |     fn deserialize_entry(&self, data: &[u8]) -> Result<WALEntry> {
+    |        ^^^^^^^^^^^^^^^^^
+...
+177 |     fn should_rotate(&self) -> Result<bool> {
+    |        ^^^^^^^^^^^^^
+
+warning: field `clock` is never read
+   --> crates\core\src\mvcc.rs:203:5
+    |
+201 | pub struct MVCCManager {
+    |            ----------- field in this struct
+202 |     storage: Arc<RwLock<MVCCStorage>>,
+203 |     clock: Arc<std::sync::atomic::AtomicU64>,
+    |     ^^^^^
+
+warning: field `key` is never read
+ --> crates\core\src\encryption.rs:7:5
+  |
+6 | pub struct EncryptionManager {
+  |            ----------------- field in this struct
+7 |     key: Vec<u8>,
+  |     ^^^
+
+warning: fields `relational_tm`, `keyvalue_tm`, and `fulltext_tm` are never read
+  --> crates\core\src\cross_model_transaction.rs:70:5
+   |
+66 | pub struct CrossModelTransactionManager {
+   |            ---------------------------- fields in this struct
+...
+70 |     relational_tm: Option<Arc<TransactionManager>>,
+   |     ^^^^^^^^^^^^^
+71 |     /// Менеджер транзакций для key-value модели...
+72 |     keyvalue_tm: Option<Arc<TransactionManager>>,
+   |     ^^^^^^^^^^^
+73 |     /// Менеджер транзакций для full-text модели...
+74 |     fulltext_tm: Option<Arc<TransactionManager>>,
+   |     ^^^^^^^^^^^
+
+warning: `stalkdb-core` (lib) generated 34 warnings (run `cargo fix --lib -p stalkdb-core` to apply 12 suggestions)
+   Compiling stalkdb-relational v0.1.0 (C:\proj\StFvMas\StalkDB\crates\relational)
+warning: unused imports: `Column` and `DataType`
+ --> crates\relational\src\database.rs:4:21
+  |
+4 | use crate::column::{Column, DataType};
+  |                     ^^^^^^  ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `crate::error::Result`
+ --> crates\relational\src\query.rs:4:5
+  |
+4 | use crate::error::Result;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::row::Value`
+   --> crates\relational\src\join.rs:292:9
+    |
+292 |     use crate::row::Value;
+    |         ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `RelationalError`
+ --> crates\relational\src\optimizer.rs:4:28
+  |
+4 | use crate::error::{Result, RelationalError};
+  |                            ^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::table::Table`
+ --> crates\relational\src\subquery.rs:4:5
+  |
+4 | use crate::table::Table;
+  |     ^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::filter::Filter`
+ --> crates\relational\src\subquery.rs:7:5
+  |
+7 | use crate::filter::Filter;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+ --> crates\relational\src\subquery.rs:9:5
+  |
+9 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `i`
+  --> crates\relational\src\table.rs:77:14
+   |
+77 |         for (i, (value, column)) in values.iter().zip(self.schema.columns.iter()).enumerate() {
+   |              ^ help: if this is intentional, prefix it with an underscore: `_i`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `group_column_indices`
+   --> crates\relational\src\aggregate.rs:101:9
+    |
+101 |     let group_column_indices: Vec<usize> = group_by.columns.iter()
+    |         ^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_group_column_indices`
+
+warning: unused variable: `row`
+   --> crates\relational\src\aggregate.rs:104:28
+    |
+104 |                 .and_then(|row| {
+    |                            ^^^ help: if this is intentional, prefix it with an underscore: `_row`
+
+warning: unused variable: `value`
+   --> crates\relational\src\index.rs:117:14
+    |
+117 |         for (value, row_ids) in self.index.range(min..=max) {
+    |              ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `index_manager`
+   --> crates\relational\src\optimizer.rs:191:9
+    |
+191 |         index_manager: &IndexManager,
+    |         ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_index_manager`
+
+warning: unused variable: `column`
+   --> crates\relational\src\optimizer.rs:223:33
+    |
+223 |             Condition::Equals { column, value } => {
+    |                                 ^^^^^^ help: try ignoring the field: `column: _`
+
+warning: unused variable: `column`
+   --> crates\relational\src\optimizer.rs:227:38
+    |
+227 |             Condition::GreaterThan { column, value } => {
+    |                                      ^^^^^^ help: try ignoring the field: `column: _`
+
+warning: unused variable: `column`
+   --> crates\relational\src\optimizer.rs:233:35
+    |
+233 |             Condition::LessThan { column, value } => {
+    |                                   ^^^^^^ help: try ignoring the field: `column: _`
+
+warning: unused variable: `column`
+   --> crates\relational\src\optimizer.rs:239:29
+    |
+239 |             Condition::In { column, values } => {
+    |                             ^^^^^^ help: try ignoring the field: `column: _`
+
+warning: unused variable: `column_index`
+   --> crates\relational\src\optimizer.rs:218:9
+    |
+218 |         column_index: usize,
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_column_index`
+
+warning: unused variable: `min`
+   --> crates\relational\src\optimizer.rs:258:37
+    |
+258 |             IndexCondition::Range { min, max } => {
+    |                                     ^^^ help: try ignoring the field: `min: _`
+
+warning: unused variable: `max`
+   --> crates\relational\src\optimizer.rs:258:42
+    |
+258 |             IndexCondition::Range { min, max } => {
+    |                                          ^^^ help: try ignoring the field: `max: _`
+
+warning: unused variable: `filter`
+   --> crates\relational\src\optimizer.rs:300:38
+    |
+300 |     fn estimate_filtered_rows(&self, filter: &Filter, total_rows: usize) -> usize {
+    |                                      ^^^^^^ help: if this is intentional, prefix it with an underscore: `_filter`
+
+warning: variable does not need to be mutable
+  --> crates\relational\src\subquery.rs:87:9
+   |
+87 |     let mut resolved_query = resolve_query_parameters(query, outer_row)?;
+   |         ----^^^^^^^^^^^^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` on by default
+
+warning: unused variable: `alias`
+   --> crates\relational\src\subquery.rs:145:5
+    |
+145 |     alias: Option<String>,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_alias`
+
+warning: unused variable: `outer_row`
+   --> crates\relational\src\subquery.rs:190:5
+    |
+190 |     outer_row: Option<&Row>,
+    |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_outer_row`
+
+error[E0382]: use of moved value: `acc`
+   --> crates\relational\src\window.rs:181:26
+    |
+174 |             apply_aggregate_window(partition, function, column_names, |acc, v| {
+    |                                                                        --- move occurs because `acc` has type `std::option::Option<row::Value>`, which does not implement the `Copy` trait
+175 |                 match (acc, v) {
+    |                        --- value moved here
+...
+181 |                     _ => acc,
+    |                          ^^^ value used here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+175 |                 match (acc.clone(), v) {
+    |                           ++++++++
+
+error[E0382]: use of moved value: `acc`
+   --> crates\relational\src\window.rs:195:26
+    |
+186 |             apply_aggregate_window(partition, function, column_names, |acc, v| {
+    |                                                                        --- move occurs because `acc` has type `std::option::Option<row::Value>`, which does not implement the `Copy` trait
+187 |                 match (acc, v) {
+    |                        --- value moved here
+...
+195 |                     _ => acc,
+    |                          ^^^ value used here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+187 |                 match (acc.clone(), v) {
+    |                           ++++++++
+
+error[E0382]: use of moved value: `acc`
+   --> crates\relational\src\window.rs:214:26
+    |
+210 |             apply_aggregate_window(partition, function, column_names, |acc, v| {
+    |                                                                        --- move occurs because `acc` has type `std::option::Option<row::Value>`, which does not implement the `Copy` trait
+211 |                 match (acc, v) {
+    |                        --- value moved here
+...
+214 |                     _ => acc,
+    |                          ^^^ value used here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+211 |                 match (acc.clone(), v) {
+    |                           ++++++++
+
+error[E0382]: use of moved value: `acc`
+   --> crates\relational\src\window.rs:223:26
+    |
+219 |             apply_aggregate_window(partition, function, column_names, |acc, v| {
+    |                                                                        --- move occurs because `acc` has type `std::option::Option<row::Value>`, which does not implement the `Copy` trait
+220 |                 match (acc, v) {
+    |                        --- value moved here
+...
+223 |                     _ => acc,
+    |                          ^^^ value used here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+220 |                 match (acc.clone(), v) {
+    |                           ++++++++
+
+error[E0382]: use of moved value: `acc`
+   --> crates\relational\src\window.rs:232:26
+    |
+228 |             apply_aggregate_window(partition, function, column_names, |acc, v| {
+    |                                                                        --- move occurs because `acc` has type `std::option::Option<row::Value>`, which does not implement the `Copy` trait
+229 |                 match (acc, v) {
+    |                        --- value moved here
+...
+232 |                     _ => acc,
+    |                          ^^^ value used here after move
+    |
+help: consider cloning the value if the performance cost is acceptable
+    |
+229 |                 match (acc.clone(), v) {
+    |                           ++++++++
+
+For more information about this error, try `rustc --explain E0382`.
+warning: `stalkdb-relational` (lib) generated 23 warnings
+error: could not compile `stalkdb-relational` (lib) due to 5 previous errors; 23 warnings emitted

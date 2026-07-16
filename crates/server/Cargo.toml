@@ -1,0 +1,39 @@
+[package]
+name = "stalkdb-server"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "stalkdb-server"
+path = "src/main.rs"
+
+[[example]]
+name = "basic_usage"
+path = "../../examples/basic_usage.rs"
+
+[dependencies]
+stalkdb-core = { path = "../core" }
+stalkdb-api = { path = "../api" }
+stalkdb-relational = { path = "../relational" }
+stalkdb-keyvalue = { path = "../keyvalue" }
+stalkdb-fulltext = { path = "../fulltext" }
+tokio = { workspace = true }
+axum = { workspace = true }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+rustls = { workspace = true }
+rustls-pemfile = "1.0"
+tokio-rustls = "0.24"
+hyper = { version = "1.0", features = ["server", "http1", "http2"] }
+hyper-util = { version = "0.1", features = ["server", "tokio", "service"] }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+rcgen = "0.13"
+tempfile = "3.8"
